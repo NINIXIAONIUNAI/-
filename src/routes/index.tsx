@@ -196,31 +196,22 @@ function Index() {
               核心智能评估能力
             </h2>
             <p className="mt-4 text-base text-ink-soft">
-              AI自动解析采购文件与响应文件，关联评审标准，完成初审分析、智能评分及问题反馈，<br />
-              帮助企业提前识别风险项，提升投标文件质量。
+              AI自动解析招标文件与投标文件，关联评审标准，完成初审分析、智能评分及问题反馈，帮助企业提前识别风险项，提升投标文件质量。
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {[
               {
                 icon: "fact_check",
-                title: "AI智能初评",
-                desc: "基于招标文件要求检查投标文件完整性与符合性，发现资料缺失、响应偏差等问题。",
-              },
-              {
-                icon: "difference",
-                title: "招标响应分析",
-                desc: "深度分析投标文件与招标要求匹配情况，识别响应不足内容，提升文件响应质量。",
+                title: "智能初评",
+                desc: "基于招标文件要求，智能解析投标文件内容，模拟评审前检查流程，全面分析文件完整性、符合性及响应情况，自动发现资料缺失、响应偏差等问题，帮助企业提前完善投标文件，提升文件规范性与响应质量。",
+                tags: ["完整性检查", "符合性分析", "响应偏差识别", "问题精准定位"],
               },
               {
                 icon: "scoreboard",
-                title: "AI智能评分",
-                desc: "基于评审规则分析标书表现，识别潜在失分项，帮助企业了解评分情况，挖掘潜在得分空间。",
-              },
-              {
-                icon: "trending_up",
-                title: "智能优化建议",
-                desc: "基于评审标准和分析结果，提供针对性的优化建议，帮助企业优化响应内容，降低失分风险，提升响应质量。",
+                title: "智能评分",
+                desc: "基于评审规则与评分标准，模拟专家评审逻辑，对投标文件进行多维度分析，识别优势得分项与潜在失分点，预测评分表现，并提供针对性的优化方向，帮助企业挖掘得分空间，提升投标竞争力。",
+                tags: ["评分规则匹配", "得分情况分析", "失分项识别", "优化建议生成"],
               },
             ].map((c) => (
               <div
@@ -231,7 +222,16 @@ function Index() {
                   <Icon name={c.icon} className="text-[26px]" />
                 </div>
                 <h3 className="mb-3 font-headline text-xl font-bold text-ink">{c.title}</h3>
-                <p className="text-sm leading-relaxed text-ink-soft">{c.desc}</p>
+                <p className="text-sm leading-relaxed text-ink-soft mb-6">{c.desc}</p>
+                {c.tags && (
+                  <div className="flex flex-wrap gap-2">
+                    {c.tags.map((tag) => (
+                      <span key={tag} className="inline-block px-3 py-1 text-xs font-semibold text-brand bg-brand-soft rounded-full">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -312,7 +312,7 @@ function Index() {
             <h2 className="font-headline text-4xl font-extrabold tracking-tight text-ink">
               为什么选择我们？
             </h2>
-            <p className="mt-4 text-base text-ink-soft">
+            <p className="mt-4 text-base text-ink-soft whitespace-nowrap">
               基于专业评审规则与AI能力，提前发现投标风险，帮助企业提升投标文件质量，把握每一次得分机会！
             </p>
           </div>
